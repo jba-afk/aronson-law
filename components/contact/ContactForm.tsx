@@ -14,6 +14,12 @@ const matterTypes = [
 
 type FormStatus = { type: "idle" | "success" | "error"; message: string };
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
 export default function ContactForm() {
   const [status, setStatus] = useState<FormStatus>({ type: "idle", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -51,6 +57,10 @@ export default function ContactForm() {
       if (!response.ok) {
         throw new Error(result.error || "Your inquiry could not be sent.");
       }
+
+      window.gtag?.("event", "conversion", {
+        send_to: "AW-18201341095/BdZ3CP27j-AcEKfZiedD",
+      });
 
       formElement.reset();
       setStatus({
